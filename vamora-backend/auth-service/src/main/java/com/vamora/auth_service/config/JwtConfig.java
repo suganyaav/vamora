@@ -1,6 +1,8 @@
 
 package com.vamora.auth_service.config;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.security.KeyFactory;
 import java.security.interfaces.RSAPrivateKey;
 import java.security.interfaces.RSAPublicKey;
@@ -27,7 +29,7 @@ public class JwtConfig {
     @Bean
     public RSAKey rsaKey() throws Exception {
 
-        String privatePem = readPem("certs/private.pem");
+        String privatePem = readPrivatePem();
         String publicPem = readPem("certs/public.pem");
 
         String privateKeyContent = privatePem
@@ -69,12 +71,27 @@ public class JwtConfig {
         return new NimbusJwtEncoder(jwkSource);
     }
 
+    private String readPrivatePem() throws Exception {
+
+        String privateKeyPath = System.getenv("JWT_PRIVATE_KEY_PATH");
+
+        if (privateKeyPath != null && !privateKeyPath.isBlank()) {
+            return Files.readString(Path.of(privateKeyPath));
+        }
+
+        // Local development fallback
+        return readPem("certs/private.pem");
+    }
+
     private String readPem(String fileName) throws Exception {
+
         ClassPathResource resource = new ClassPathResource(fileName);
 
         try (var inputStream = resource.getInputStream()) {
-            return new String(inputStream.readAllBytes(),
-                    java.nio.charset.StandardCharsets.UTF_8);
+            return new String(
+                    inputStream.readAllBytes(),
+                    java.nio.charset.StandardCharsets.UTF_8
+            );
         }
     }
 }
