@@ -67,7 +67,7 @@ pipeline {
 		   
       		  ]) {
                 	dir('vamora-backend/product-service') {
-                 	   mvnw.cmd clean package'
+                 	   bat 'mvnw.cmd clean package'
                	     }
 		}
             }
