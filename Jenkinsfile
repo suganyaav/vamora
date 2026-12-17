@@ -79,8 +79,12 @@ pipeline {
                 script {
                     def scannerHome = tool 'SonarScanner'
 
-                    withSonarQubeEnv('VAMORA-SonarQube') {
-                        bat "\"${scannerHome}\\bin\\sonar-scanner.bat\""
+                     withSonarQubeEnv('VAMORA-SonarQube') {
+                        withCredentials([
+                            string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')
+                        ]) {
+                            bat "\"${scannerHome}\\bin\\sonar-scanner.bat\""
+                        }
                     }
                 }
             }
