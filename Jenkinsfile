@@ -46,19 +46,26 @@ pipeline {
             steps {
                 echo 'Building VAMORA Auth Service'
 
-                dir('vamora-backend/auth-service') {
-                    bat 'mvnw.cmd clean package'
-                }
+                withCredentials([
+           	    string(credentialsId: 'vamora-db-password', variable: 'DB_PASSWORD')
+       		]) {
+            	     dir('vamora-backend/auth-service') {
+            	     	bat 'mvnw.cmd clean package'
+          	  }
+   	     	}
             }
         }
 
         stage('Product Service Build') {
             steps {
                 echo 'Building VAMORA Product Service'
-
-                dir('vamora-backend/product-service') {
-                    bat 'mvnw.cmd clean package'
-                }
+		withCredentials([
+          	    string(credentialsId: 'vamora-db-password', variable: 'DB_PASSWORD')
+      		  ]) {
+                	dir('vamora-backend/product-service') {
+                 	  bat 'mvnw.cmd clean package'
+               	     }
+		}
             }
         }
 
