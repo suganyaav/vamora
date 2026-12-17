@@ -42,20 +42,22 @@ pipeline {
             }
         }
 
-        stage('Auth Service Build') {
-            steps {
-                echo 'Building VAMORA Auth Service'
+        
+	stage('Auth Service Build') {
+	    steps {
+	        echo 'Building VAMORA Auth Service'
+	
+	        withCredentials([
+ 	           string(credentialsId: 'vamora-db-password', variable: 'DB_PASSWORD'),
+ 	           file(credentialsId: 'vamora-jwt-private-key', variable: 'JWT_PRIVATE_KEY_FILE')
+ 	       ]) {
+ 	           dir('vamora-backend/auth-service') {
+ 	               bat 'set "JWT_PRIVATE_KEY_PATH=%JWT_PRIVATE_KEY_FILE%" && mvnw.cmd clean package'
+  	          }
+ 	       }
+ 	   }
+	}
 
-                withCredentials([
-           	    string(credentialsId: 'vamora-db-password', variable: 'DB_PASSWORD'),
-		    file(credentialsId: 'vamora-jwt-private-key', variable: 'JWT_PRIVATE_KEY_FILE')
-       		]) {
-            	     dir('vamora-backend/auth-service') {
-            	     	bat 'mvnw.cmd clean package'
-          	  }
-   	     	}
-            }
-        }
 
         stage('Product Service Build') {
             steps {
@@ -65,7 +67,7 @@ pipeline {
 		    file(credentialsId: 'vamora-jwt-private-key', variable: 'JWT_PRIVATE_KEY_FILE')
       		  ]) {
                 	dir('vamora-backend/product-service') {
-                 	  bat 'mvnw.cmd clean package'
+                 	  bat 'set "JWT_PRIVATE_KEY_PATH=%JWT_PRIVATE_KEY_FILE%" && mvnw.cmd clean package'
                	     }
 		}
             }
