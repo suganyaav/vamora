@@ -31,6 +31,37 @@ pipeline {
                 }
             }
         }
+
+        stage('API Gateway Build') {
+            steps {
+                echo 'Building VAMORA API Gateway'
+
+                dir('vamora-backend/api-gateway') {
+                    bat 'mvnw.cmd clean package'
+                }
+            }
+        }
+
+        stage('Auth Service Build') {
+            steps {
+                echo 'Building VAMORA Auth Service'
+
+                dir('vamora-backend/auth-service') {
+                    bat 'mvnw.cmd clean package'
+                }
+            }
+        }
+
+        stage('Product Service Build') {
+            steps {
+                echo 'Building VAMORA Product Service'
+
+                dir('vamora-backend/product-service') {
+                    bat 'mvnw.cmd clean package'
+                }
+            }
+        }
+
     }
 
     post {
