@@ -63,13 +63,26 @@ pipeline {
             steps {
                 echo 'Building VAMORA Product Service'
 		withCredentials([
-          	    string(credentialsId: 'vamora-db-password', variable: 'DB_PASSWORD'),
-		    file(credentialsId: 'vamora-jwt-private-key', variable: 'JWT_PRIVATE_KEY_FILE')
+          	    string(credentialsId: 'vamora-db-password', variable: 'DB_PASSWORD')
+		   
       		  ]) {
                 	dir('vamora-backend/product-service') {
-                 	  bat 'set "JWT_PRIVATE_KEY_PATH=%JWT_PRIVATE_KEY_FILE%" && mvnw.cmd clean package'
+                 	   mvnw.cmd clean package'
                	     }
 		}
+            }
+        }
+        stage('SonarQube Analysis') {
+            steps {
+                echo 'Running SonarQube analysis for VAMORA'
+
+                script {
+                    def scannerHome = tool 'SonarScanner'
+
+                    withSonarQubeEnv('VAMORA-SonarQube') {
+                        bat "\"${scannerHome}\\bin\\sonar-scanner.bat\""
+                    }
+                }
             }
         }
 
