@@ -47,7 +47,8 @@ pipeline {
                 echo 'Building VAMORA Auth Service'
 
                 withCredentials([
-           	    string(credentialsId: 'vamora-db-password', variable: 'DB_PASSWORD')
+           	    string(credentialsId: 'vamora-db-password', variable: 'DB_PASSWORD'),
+		    file(credentialsId: 'vamora-jwt-private-key', variable: 'JWT_PRIVATE_KEY_FILE')
        		]) {
             	     dir('vamora-backend/auth-service') {
             	     	bat 'mvnw.cmd clean package'
@@ -60,7 +61,8 @@ pipeline {
             steps {
                 echo 'Building VAMORA Product Service'
 		withCredentials([
-          	    string(credentialsId: 'vamora-db-password', variable: 'DB_PASSWORD')
+          	    string(credentialsId: 'vamora-db-password', variable: 'DB_PASSWORD'),
+		    file(credentialsId: 'vamora-jwt-private-key', variable: 'JWT_PRIVATE_KEY_FILE')
       		  ]) {
                 	dir('vamora-backend/product-service') {
                  	  bat 'mvnw.cmd clean package'
@@ -73,7 +75,7 @@ pipeline {
 
     post {
         success {
-            echo 'VAMORA frontend and discovery server builds completed successfully!'
+            echo 'VAMORA frontend, service wiht secrets and discovery server builds completed successfully!'
         }
 
         failure {
