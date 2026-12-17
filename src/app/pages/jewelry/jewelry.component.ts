@@ -52,7 +52,7 @@ export class JewelryComponent {
     });
   }
 
-  private readonly productCategory = 'jewelery';
+  private readonly productCategory = 'jewelry';
   private readonly apiService = inject(ApiService);
 
   productsResource = resource({

@@ -16,6 +16,7 @@ export class ShoppingCartLocalStorageService {
   });
 
   private loadItems(): Product[] {
+
     const data = localStorage.getItem(this.key);
     return data ? JSON.parse(data) : [];
   }

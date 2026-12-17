@@ -7,6 +7,9 @@ import { MenClothingComponent } from './pages/men-clothing/men-clothing.componen
 import { WomenClothingComponent } from './pages/women-clothing/women-clothing.component';
 import { ProductDetailComponent } from './pages/product-detail/product-detail.component';
 import { FavoriteItemsComponent } from './pages/favorite-items/favorite-items.component';
+import { RegisterComponent } from './pages/auth/register/register.component';
+import { LoginComponent } from './pages/login/login.component';
+
 
 export const routes: Routes = [
   { path: '', title: 'Home', component: HomeComponent },
@@ -41,4 +44,15 @@ export const routes: Routes = [
     title: 'Shopping Cart',
     component: ShoppingCartComponent,
   },
+    {
+    path: 'login',
+    title: 'Login | VAMORA',
+    component: LoginComponent,
+  },
+  {
+    path: 'register',
+    title: 'Register | VAMORA',
+    component: RegisterComponent,
+  }
+
 ];

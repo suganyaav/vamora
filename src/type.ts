@@ -1,11 +1,17 @@
 export interface Product {
   id: number;
-  title: string;
+  sku: string;
+  name: string;
   price: number;
   quantity?: number;
   description: string;
   category: string;
-  image: string;
+  brand: string;
+  stockQuantity: number;
+  active: boolean;
+  createdAt: string;
+  updatedAt: string;
+  imageUrl: string;
 }
 
 export interface PaymentInfoData {

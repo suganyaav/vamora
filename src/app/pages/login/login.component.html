@@ -1,0 +1,85 @@
+
+<section class="min-h-[75vh] bg-[#F7F4EE] flex items-center justify-center px-5 py-16">
+  <div class="w-full max-w-md bg-white p-8 md:p-10 shadow-sm">
+
+    <div class="text-center mb-9">
+      <a routerLink="/" class="text-3xl font-serif tracking-[0.2em] text-[#252521]">
+        VAMORA
+      </a>
+
+      <h1 class="text-2xl font-serif text-[#252521] mt-7">
+        Welcome Back
+      </h1>
+
+      <p class="text-sm text-gray-500 mt-2">
+        Sign in to continue your shopping experience.
+      </p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-5">
+
+      <div>
+        <label for="email" class="block text-sm mb-2">Email address</label>
+
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="Enter your email"
+          class="w-full border border-[#DED8CE] px-4 py-3 text-sm"
+        />
+
+        @if (loginForm.controls.email.touched &&
+             loginForm.controls.email.invalid) {
+          <p class="text-xs text-red-600 mt-2">
+            Please enter a valid email address.
+          </p>
+        }
+      </div>
+
+      <div>
+        <label for="password" class="block text-sm mb-2">Password</label>
+
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Enter your password"
+          class="w-full border border-[#DED8CE] px-4 py-3 text-sm"
+        />
+
+        @if (loginForm.controls.password.touched &&
+             loginForm.controls.password.invalid) {
+          <p class="text-xs text-red-600 mt-2">
+            Password is required.
+          </p>
+        }
+      </div>
+
+      <label class="flex items-center gap-2 text-xs text-gray-600">
+        <input type="checkbox" formControlName="rememberMe" />
+        Remember me
+      </label>
+
+      <button
+        type="submit"
+        class="w-full bg-[#252521] text-white py-4 text-xs tracking-[0.2em] hover:bg-[#B69A68]"
+      >
+        SIGN IN
+      </button>
+
+    </form>
+
+    <div class="text-center my-7 text-xs text-gray-400">
+      NEW TO VAMORA?
+    </div>
+
+    <a
+      routerLink="/register"
+      class="block text-center border border-[#252521] py-4 text-xs tracking-[0.2em]"
+    >
+      CREATE AN ACCOUNT
+    </a>
+
+  </div>
+</section>

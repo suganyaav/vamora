@@ -1,0 +1,119 @@
+
+<section class="min-h-[75vh] bg-[#F7F4EE] flex items-center justify-center px-5 py-16">
+  <div class="w-full max-w-md bg-white p-8 md:p-10 shadow-sm">
+
+    <div class="text-center mb-9">
+      <a routerLink="/" class="text-3xl font-serif tracking-[0.2em] text-[#252521]">
+        VAMORA
+      </a>
+
+      <h1 class="text-2xl font-serif text-[#252521] mt-7">
+        Create Account
+      </h1>
+
+      <p class="text-sm text-gray-500 mt-2">
+        Join VAMORA and discover something extraordinary.
+      </p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-5">
+
+      <div class="mb-4">
+        <label class="block text-sm mb-2">First Name</label>
+        <input
+          type="text"
+          formControlName="firstName"
+          placeholder="Enter first name"
+          class="input input-bordered w-full"
+        />
+        @if (registerForm.controls.firstName.touched &&
+             registerForm.controls.firstName.invalid) {
+          <p class="text-red-500 text-xs mt-1">
+            First name is required.
+          </p>
+        }
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-sm mb-2">Last Name</label>
+        <input
+          type="text"
+          formControlName="lastName"
+          placeholder="Enter last name"
+          class="input input-bordered w-full"
+        />
+      </div>
+
+
+      <div>
+        <label for="email" class="block text-sm mb-2">Email Address</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="Enter your email"
+          autocomplete="email"
+          class="w-full border border-[#DED8CE] px-4 py-3 text-sm"
+        />
+
+        @if (registerForm.controls.email.touched && registerForm.controls.email.invalid) {
+          <p class="text-xs text-red-600 mt-2">
+            Please enter a valid email address.
+          </p>
+        }
+      </div>
+
+      <div>
+        <label for="password" class="block text-sm mb-2">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Minimum 8 characters"
+          autocomplete="new-password"
+          class="w-full border border-[#DED8CE] px-4 py-3 text-sm"
+        />
+
+        @if (registerForm.controls.password.touched && registerForm.controls.password.invalid) {
+          <p class="text-xs text-red-600 mt-2">
+            Password must contain at least 8 characters.
+          </p>
+        }
+      </div>
+
+      <div>
+        <label for="confirmPassword" class="block text-sm mb-2">Confirm Password</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          formControlName="confirmPassword"
+          placeholder="Re-enter your password"
+          autocomplete="new-password"
+          class="w-full border border-[#DED8CE] px-4 py-3 text-sm"
+        />
+
+        @if (registerForm.controls.confirmPassword.touched && registerForm.hasError('passwordMismatch')) {
+          <p class="text-xs text-red-600 mt-2">
+            Passwords do not match.
+          </p>
+        }
+      </div>
+
+      <button
+        type="submit"
+        class="w-full bg-[#252521] text-white py-4 text-xs tracking-[0.2em] hover:bg-[#B69A68] transition-colors"
+      >
+        CREATE ACCOUNT
+      </button>
+
+    </form>
+
+    <p class="text-center text-sm text-gray-500 mt-7">
+      Already have an account?
+      <a routerLink="/login" class="text-[#9A7C4F] hover:underline">
+        Sign in
+      </a>
+    </p>
+
+  </div>
+</section>

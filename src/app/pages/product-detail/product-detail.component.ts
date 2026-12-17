@@ -76,8 +76,8 @@ import { FooterComponent } from '../../components/footer/footer.component';
             <figure>
               <img
                 class="w-full h-[350px] md:h-[550px]"
-                [src]="this.productResource.value()?.image"
-                [alt]="this.productResource.value()?.title"
+                [src]="this.productResource.value()?.imageUrl"
+                [alt]="this.productResource.value()?.name"
               />
             </figure>
             }
@@ -90,7 +90,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
             <div class="skeleton w-full mt-8 h-[50px]"></div>
             } @else {
             <h2 class="text-2xl font-bold mb-3">
-              {{ this.productResource.value()?.title }}
+              {{ this.productResource.value()?.name }}
             </h2>
             <h3 class="text-3xl font-bold">
               $ {{ this.productResource.value()?.price }}

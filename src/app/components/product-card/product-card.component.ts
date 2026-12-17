@@ -20,13 +20,13 @@ import { FavoriteItemsLocalStorageService } from '../../services/favorite-items-
       <figure>
         <img
           class="w-full h-[320px] object-fill"
-          [src]="product()?.image"
+          [src]="product()?.imageUrl"
           alt="Shoes"
         />
       </figure>
       <div class="card-body">
         <h2 class="card-title">
-          {{ product()?.title }}
+          {{ product()?.name }}
         </h2>
         <h3 class="text-lg text-green-500">$ {{ product()?.price }}</h3>
 

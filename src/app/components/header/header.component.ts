@@ -1,11 +1,14 @@
-import { Component, computed, inject } from '@angular/core';
+
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import {
   faCartShopping,
-  faHamburger,
+  faBars,
   faHeart,
-  faShoppingBag,
+  faMagnifyingGlass,
+  faUser,
+  faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import { ShoppingCartLocalStorageService } from '../../services/shopping-cart-local-storage.service';
 
@@ -13,174 +16,126 @@ import { ShoppingCartLocalStorageService } from '../../services/shopping-cart-lo
   selector: 'app-header',
   imports: [FontAwesomeModule, RouterLink, RouterLinkActive],
   template: `
-    <header
-      class="w-full py-4 top-0 fixed bg-clip-padding backdrop-filter backdrop-blur-xl bg-opacity-90 z-50 border-b border-b-base-300"
-    >
-      <div class="max-w-7xl px-6 mx-auto flex items-center justify-between">
-        <div class="flex items-center gap-x-5">
-          <a
-            class="flex items-center gap-x-3 text-xl btn btn-ghost group"
-            routerLink="/"
-          >
-            <fa-icon
-              class="group-hover:text-primary"
-              [icon]="faShoppingBag"
-            ></fa-icon>
-            <span class="hidden lg:block">NG-Commerce</span>
+    <header class="fixed top-0 left-0 w-full z-50 bg-[#F7F4EE]/95 backdrop-blur-md border-b border-[#E8E1D6]">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="h-20 flex items-center justify-between">
+
+          <!-- Brand -->
+          <a routerLink="/" class="text-2xl md:text-3xl font-serif tracking-[0.18em] text-[#252521]">
+            VAMORA
           </a>
-          <div class="items-center gap-x-5 hidden lg:flex">
-            <a
-              routerLink="/"
-              routerLinkActive="active-link"
-              [routerLinkActiveOptions]="{ exact: true }"
-              class="hover:underline transition-all"
-              >All</a
-            >
-            <a
-              routerLink="/men-clothing"
-              routerLinkActive="active-link"
-              [routerLinkActiveOptions]="{ exact: true }"
-              class="hover:underline transition-all"
-              >Men</a
-            >
-            <a
-              routerLink="/women-clothing"
-              routerLinkActive="active-link"
-              [routerLinkActiveOptions]="{ exact: true }"
-              class="hover:underline transition-all"
-              >Women</a
-            >
-            <a
-              routerLink="/jewelry"
-              routerLinkActive="active-link"
-              [routerLinkActiveOptions]="{ exact: true }"
-              class="hover:underline transition-all"
-              >Jewelry</a
-            >
-            <a
-              routerLink="/electronics"
-              routerLinkActive="active-link"
-              [routerLinkActiveOptions]="{ exact: true }"
-              class="hover:underline transition-all"
-              >Electronics</a
-            >
-          </div>
-        </div>
-        <div class="hidden lg:flex items-center gap-x-2">
-          <a
-            routerLink="/favorite-items"
-            class="btn btn-ghost"
-            routerLinkActive="bg-primary text-white"
-            [routerLinkActiveOptions]="{ exact: true }"
-          >
-            <fa-icon [icon]="faHeart"></fa-icon>
-          </a>
-          <a
-            routerLink="/shopping-cart"
-            class="btn btn-ghost relative"
-            routerLinkActive="bg-primary text-white"
-            [routerLinkActiveOptions]="{ exact: true }"
-          >
-            <fa-icon [icon]="faCartShopping"></fa-icon>
-            @if (cartItemQuantity() >= 1) {
-            <div class="absolute -top-2 -right-2 badge badge-primary badge-sm">
-              {{ cartItemQuantity() }}
-            </div>
-            }
-          </a>
-          <select data-choose-theme>
-            <option value="dark">Default</option>
-            <option value="dark">Dark</option>
-            <option value="light">Light</option>
-          </select>
-        </div>
-        <div class="block lg:hidden dropdown dropdown-end">
-          <div tabindex="0" role="button" class="btn m-1">
-            <fa-icon [icon]="faHamburger"></fa-icon>
-          </div>
-          <ul
-            tabindex="0"
-            class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm"
-          >
-            <li>
-              <a
-                routerLink="/"
-                routerLinkActive="active-link"
-                [routerLinkActiveOptions]="{ exact: true }"
-                class="hover:underline transition-all"
-                >All</a
-              >
-            </li>
-            <li>
-              <a
-                routerLink="/men-clothing"
-                routerLinkActive="active-link"
-                [routerLinkActiveOptions]="{ exact: true }"
-                class="hover:underline transition-all"
-                >Men</a
-              >
-            </li>
-            <li>
-              <a
-                routerLink="/women-clothing"
-                routerLinkActive="active-link"
-                [routerLinkActiveOptions]="{ exact: true }"
-                class="hover:underline transition-all"
-                >Women</a
-              >
-            </li>
-            <li>
-              <a
-                routerLink="/jewelry"
-                routerLinkActive="active-link"
-                [routerLinkActiveOptions]="{ exact: true }"
-                class="hover:underline transition-all"
-                >Jewelry</a
-              >
-            </li>
-            <li>
-              <a
-                routerLink="/electronics"
-                routerLinkActive="active-link"
-                [routerLinkActiveOptions]="{ exact: true }"
-                class="hover:underline transition-all"
-                >Electronics</a
-              >
-            </li>
-            <li>
-              <a
-                routerLink="/favorite-items"
-                routerLinkActive="bg-primary"
-                [routerLinkActiveOptions]="{ exact: true }"
-                class="hover:underline transition-all"
-                >Favorite</a
-              >
-            </li>
-            <li>
-              <a
-                routerLink="/shopping-cart"
-                routerLinkActive="bg-primary"
-                [routerLinkActiveOptions]="{ exact: true }"
-                class="relative hover:underline transition-all"
-                >Shopping Cart @if (cartItemQuantity() >= 1) {
-                <div
-                  class="absolute -top-2 -right-2 badge badge-primary badge-sm"
-                >
+
+          <!-- Desktop navigation -->
+          <nav class="hidden lg:flex items-center gap-8 text-sm tracking-wide text-[#252521]">
+            <a routerLink="/" routerLinkActive="text-[#B69A68]"
+              [routerLinkActiveOptions]="{ exact: true }">
+              NEW ARRIVALS
+            </a>
+
+            <a routerLink="/women-clothing" routerLinkActive="text-[#B69A68]">
+              WOMEN
+            </a>
+
+            <a routerLink="/men-clothing" routerLinkActive="text-[#B69A68]">
+              MEN
+            </a>
+
+            <a routerLink="/jewelry" routerLinkActive="text-[#B69A68]">
+              JEWELRY
+            </a>
+
+            <a routerLink="/electronics" routerLinkActive="text-[#B69A68]">
+              ELECTRONICS
+            </a>
+          </nav>
+
+          <!-- Desktop actions -->
+          <div class="hidden lg:flex items-center gap-6 text-[#252521]">
+
+            <button aria-label="Search" class="hover:text-[#B69A68]">
+              <fa-icon [icon]="faMagnifyingGlass"></fa-icon>
+            </button>
+
+            <a routerLink="/favorite-items" aria-label="Wishlist"
+              class="hover:text-[#B69A68]">
+              <fa-icon [icon]="faHeart"></fa-icon>
+            </a>
+
+            <a routerLink="/shopping-cart" aria-label="Shopping cart"
+              class="relative hover:text-[#B69A68]">
+              <fa-icon [icon]="faCartShopping"></fa-icon>
+
+              @if (cartItemQuantity() > 0) {
+                <span class="absolute -top-3 -right-3 bg-[#B69A68] text-white text-[10px] rounded-full min-w-5 h-5 flex items-center justify-center px-1">
                   {{ cartItemQuantity() }}
-                </div>
-                }
-              </a>
-            </li>
-          </ul>
+                </span>
+              }
+            </a>
+
+          </div>
+          <div class="relative">
+  <button
+    type="button"
+    aria-label="Account menu"
+    (click)="toggleAccountMenu()"
+    class="hover:text-[#B69A68] transition-colors"
+  >
+    <fa-icon [icon]="faUser"></fa-icon>
+  </button>
+
+  @if (accountMenuOpen()) {
+    <div class="absolute right-0 top-10 w-44 bg-white shadow-lg border border-[#E8E1D6] z-50">
+
+      <a
+        routerLink="/login"
+        (click)="closeAccountMenu()"
+        class="block px-5 py-3 text-sm hover:bg-[#F7F4EE]"
+      >
+        Sign In
+      </a>
+
+      <a
+        routerLink="/register"
+        (click)="closeAccountMenu()"
+        class="block px-5 py-3 text-sm hover:bg-[#F7F4EE]"
+      >
+        Create Account
+      </a>
+
+    </div>
+  }
+</div>
+
+          <!-- Mobile menu button -->
+          <button
+            class="lg:hidden text-xl text-[#252521]"
+            (click)="toggleMobileMenu()"
+            aria-label="Toggle navigation menu">
+            <fa-icon [icon]="mobileMenuOpen() ? faXmark : faBars"></fa-icon>
+          </button>
+
         </div>
+
+        <!-- Mobile navigation -->
+        @if (mobileMenuOpen()) {
+          <nav class="lg:hidden border-t border-[#E8E1D6] py-5 flex flex-col gap-5 text-sm tracking-wide text-[#252521]">
+
+            <a routerLink="/" (click)="closeMobileMenu()">NEW ARRIVALS</a>
+            <a routerLink="/women-clothing" (click)="closeMobileMenu()">WOMEN</a>
+            <a routerLink="/men-clothing" (click)="closeMobileMenu()">MEN</a>
+            <a routerLink="/jewelry" (click)="closeMobileMenu()">JEWELRY</a>
+            <a routerLink="/electronics" (click)="closeMobileMenu()">ELECTRONICS</a>
+            <a routerLink="/favorite-items" (click)="closeMobileMenu()">WISHLIST</a>
+            <a routerLink="/shopping-cart" (click)="closeMobileMenu()">
+              CART ({{ cartItemQuantity() }})
+            </a>
+
+          </nav>
+        }
+
       </div>
     </header>
-  `,
-  styles: `
-    .active-link {
-    color: "#d1d5dc";
-    text-decoration: underline;
-  }
   `,
 })
 export class HeaderComponent {
@@ -189,11 +144,32 @@ export class HeaderComponent {
   );
 
   faCartShopping = faCartShopping;
-  faShoppingBag = faShoppingBag;
-  faHamburger = faHamburger;
+  faBars = faBars;
+  faXmark = faXmark;
   faHeart = faHeart;
+  faMagnifyingGlass = faMagnifyingGlass;
+  faUser = faUser;
+
+  mobileMenuOpen = signal(false);
 
   cartItemQuantity = computed(() =>
     this.shoppingCartLocalStorageService.cartItemQuantity()
   );
+
+  toggleMobileMenu(): void {
+    this.mobileMenuOpen.update(open => !open);
+  }
+
+  closeMobileMenu(): void {
+    this.mobileMenuOpen.set(false);
+  }
+  accountMenuOpen = signal(false);
+
+toggleAccountMenu(): void {
+  this.accountMenuOpen.update(value => !value);
+}
+
+closeAccountMenu(): void {
+  this.accountMenuOpen.set(false);
+}
 }

@@ -12,13 +12,14 @@ import { ShoppingCartLocalStorageService } from '../../services/shopping-cart-lo
       <figure>
         <img
           class="h-[130px] w-[140px] object-fill"
-          [src]="item()?.image"
+          [src]="item()?.imageUrl"
           alt="Shoes"
         />
+        <!--   imEg src should be item()?.image or a valid image property instead of name. This might be a bug. -->
       </figure>
       <div class="w-full">
         <div class="space-y-1">
-          <p class="font-bold">{{ item()?.title }}</p>
+          <p class="font-bold">{{ item()?.name }}</p>
           <p class="font-bold text-lg mt-auto">$ {{ item()?.price }}</p>
         </div>
         <div class="mt-3 flex items-center justify-between gap-x-4">

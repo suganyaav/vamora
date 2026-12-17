@@ -15,7 +15,7 @@ import { themeChange } from 'theme-change';
   `,
 })
 export class AppComponent implements OnInit {
-  title = 'Angular E-Commerce Template';
+  title = 'VAMORA';
 
   ngOnInit(): void {
     themeChange(false);
