@@ -2,6 +2,14 @@
 pipeline {
     agent any
 
+    tools {
+        nodejs 'NodeJS-22'
+    }
+
+    options {
+        disableConcurrentBuilds()
+    }
+
     stages {
 
         stage('Checkout') {
@@ -16,8 +24,8 @@ pipeline {
                 echo 'Building VAMORA Angular frontend'
 
                 dir('vamora-frontend') {
-                    bat 'npm ci'
-                    bat 'npm run build'
+                    sh 'npm ci'
+                    sh 'npm run build'
                 }
             }
         }
@@ -27,7 +35,8 @@ pipeline {
                 echo 'Building Eureka Discovery Server'
 
                 dir('vamora-backend/discovery-server') {
-                    bat 'mvnw.cmd clean package'
+                    sh 'chmod +x mvnw'
+                    sh './mvnw clean package'
                 }
             }
         }
@@ -37,41 +46,57 @@ pipeline {
                 echo 'Building VAMORA API Gateway'
 
                 dir('vamora-backend/api-gateway') {
-                    bat 'mvnw.cmd clean package'
+                    sh 'chmod +x mvnw'
+                    sh './mvnw clean package'
                 }
             }
         }
 
-        
-	stage('Auth Service Build') {
-	    steps {
-	        echo 'Building VAMORA Auth Service'
-	
-	        withCredentials([
- 	           string(credentialsId: 'vamora-db-password', variable: 'DB_PASSWORD'),
- 	           file(credentialsId: 'vamora-jwt-private-key', variable: 'JWT_PRIVATE_KEY_FILE')
- 	       ]) {
- 	           dir('vamora-backend/auth-service') {
- 	               bat 'set "JWT_PRIVATE_KEY_PATH=%JWT_PRIVATE_KEY_FILE%" && mvnw.cmd clean package'
-  	          }
- 	       }
- 	   }
-	}
+        stage('Auth Service Build') {
+            steps {
+                echo 'Building VAMORA Auth Service'
 
+                withCredentials([
+                    string(
+                        credentialsId: 'vamora-db-password',
+                        variable: 'DB_PASSWORD'
+                    ),
+                    file(
+                        credentialsId: 'vamora-jwt-private-key',
+                        variable: 'JWT_PRIVATE_KEY_FILE'
+                    )
+                ]) {
+                    dir('vamora-backend/auth-service') {
+                        sh '''
+                            chmod +x mvnw
+                            export JWT_PRIVATE_KEY_PATH="$JWT_PRIVATE_KEY_FILE"
+                            ./mvnw clean package
+                        '''
+                    }
+                }
+            }
+        }
 
         stage('Product Service Build') {
             steps {
                 echo 'Building VAMORA Product Service'
-		withCredentials([
-          	    string(credentialsId: 'vamora-db-password', variable: 'DB_PASSWORD')
-		   
-      		  ]) {
-                	dir('vamora-backend/product-service') {
-                 	   bat 'mvnw.cmd clean package'
-               	     }
-		}
+
+                withCredentials([
+                    string(
+                        credentialsId: 'vamora-db-password',
+                        variable: 'DB_PASSWORD'
+                    )
+                ]) {
+                    dir('vamora-backend/product-service') {
+                        sh '''
+                            chmod +x mvnw
+                            ./mvnw clean package
+                        '''
+                    }
+                }
             }
         }
+
         stage('SonarQube Analysis') {
             steps {
                 echo 'Running SonarQube analysis for VAMORA'
@@ -79,22 +104,17 @@ pipeline {
                 script {
                     def scannerHome = tool 'SonarScanner'
 
-                     withSonarQubeEnv('VAMORA-SonarQube') {
-                        withCredentials([
-                            string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')
-                        ]) {
-                            bat "\"${scannerHome}\\bin\\sonar-scanner.bat\""
-                        }
+                    withSonarQubeEnv('VAMORA-SonarQube') {
+                        sh "${scannerHome}/bin/sonar-scanner"
                     }
                 }
             }
         }
-
     }
 
     post {
         success {
-            echo 'VAMORA frontend, service wiht secrets and discovery server builds completed successfully!'
+            echo 'VAMORA frontend, backend services and SonarQube analysis completed successfully!'
         }
 
         failure {
