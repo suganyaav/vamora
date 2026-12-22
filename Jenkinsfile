@@ -52,50 +52,62 @@ pipeline {
             }
         }
 
-        stage('Auth Service Build') {
-            steps {
-                echo 'Building VAMORA Auth Service'
+        
+		stage('Auth Service Build') {
+			steps {
+				echo 'Building VAMORA Auth Service'
 
-                withCredentials([
-                    string(
-                        credentialsId: 'vamora-db-password',
-                        variable: 'DB_PASSWORD'
-                    ),
-                    file(
-                        credentialsId: 'vamora-jwt-private-key',
-                        variable: 'JWT_PRIVATE_KEY_FILE'
-                    )
-                ]) {
-                    dir('vamora-backend/auth-service') {
-                        sh '''
-                            chmod +x mvnw
-                            export JWT_PRIVATE_KEY_PATH="$JWT_PRIVATE_KEY_FILE"
-                            ./mvnw clean package
-                        '''
-                    }
-                }
-            }
-        }
+				withCredentials([
+					string(
+						credentialsId: 'vamora-db-password',
+						variable: 'DB_PASSWORD'
+					),
+					string(
+						credentialsId: 'vamora-db-url',
+						variable: 'DB_URL'
+					),
+					file(
+						credentialsId: 'vamora-jwt-private-key',
+						variable: 'JWT_PRIVATE_KEY_FILE'
+					)
+				]) {
+					dir('vamora-backend/auth-service') {
+						sh '''
+							chmod +x mvnw
+							export JWT_PRIVATE_KEY_PATH="$JWT_PRIVATE_KEY_FILE"
+							./mvnw clean package
+						'''
+					}
+				}
+			}
+		}
 
-        stage('Product Service Build') {
-            steps {
-                echo 'Building VAMORA Product Service'
 
-                withCredentials([
-                    string(
-                        credentialsId: 'vamora-db-password',
-                        variable: 'DB_PASSWORD'
-                    )
-                ]) {
-                    dir('vamora-backend/product-service') {
-                        sh '''
-                            chmod +x mvnw
-                            ./mvnw clean package
-                        '''
-                    }
-                }
-            }
-        }
+        
+		stage('Product Service Build') {
+			steps {
+				echo 'Building VAMORA Product Service'
+
+				withCredentials([
+					string(
+						credentialsId: 'vamora-db-password',
+						variable: 'DB_PASSWORD'
+					),
+					string(
+						credentialsId: 'vamora-product-db-url',
+						variable: 'DB_URL'
+					)
+				]) {
+					dir('vamora-backend/product-service') {
+						sh '''
+							chmod +x mvnw
+							./mvnw clean package
+						'''
+					}
+				}
+			}
+		}
+
 
         stage('SonarQube Analysis') {
             steps {
