@@ -7,7 +7,7 @@ import { environment } from '../../environments/environment';
 })
 export class ApiService {
   //private url = 'https://fakestoreapi.com';
-  private url = `${environment.apiUrl}/api`;
+  private url = `${environment.apiUrl}`;
 
   async getProducts(category?: string): Promise<Product[]> {
     const data = await fetch(
