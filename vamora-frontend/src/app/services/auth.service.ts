@@ -15,7 +15,7 @@ import {
 export class AuthService {
 
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = `${environment.apiUrl}/api/auth`;
+  private readonly apiUrl = `${environment.apiUrl}/auth`;
 
   private readonly tokenKey = 'vamora_access_token';
   private readonly userKey = 'vamora_user';

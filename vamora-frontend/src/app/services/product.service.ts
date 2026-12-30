@@ -14,7 +14,7 @@ export class ProductService {
   private readonly http = inject(HttpClient);
 
   private readonly apiUrl =
-    `${environment.apiUrl}/api/products`;
+    `${environment.apiUrl}/products`;
 
   getProducts(
     page = 0,
