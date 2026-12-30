@@ -79,7 +79,10 @@ public class GatewaySecurityConfig {
 				        "/api/auth/register",
 				        "/api/auth/login"
 				    ).permitAll()
-				
+				    
+				    .pathMatchers("/actuator/health", "/actuator/info")
+				    .permitAll()
+
 				    .pathMatchers("/api/admin/**")
 				    .hasRole("ADMIN")
 				

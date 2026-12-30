@@ -1,0 +1,13 @@
+
+target/
+.git/
+.classpath
+.project
+.settings/
+.idea/
+.vscode/
+*.log
+
+# Never send private keys to the Docker build context
+src/main/resources/certs/private.pem
+**/private.pem
